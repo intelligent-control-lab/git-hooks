@@ -15,29 +15,28 @@ These hooks prevent accidental pushes to `main` and encourage the use of feature
 
 ## ⚙️ Setup Options
 
-### 🔹 Add as a Git Submodule 
-To reuse these hooks across multiple repositories, the first time you set up
+### 🔹 Add as a Git Submodule (for the repository administrator)
+To reuse these hooks across multiple repositories, the repository administrator should set up the submodule once:
 
 ```bash
 git submodule add git@github.com:intelligent-control-lab/git-hooks.git git-hooks
-git submodule update --init --recursive
-cd git-hooks
-./install-hooks.sh
+git add .gitmodules git-hooks
+git commit -m "Add git-hooks submodule"
+git push
 ```
 
-After this initial setup, the relationship between your main repo and git-hooks is saved permanently.
+After this initial setup, the link between your `main` repository and the `git-hooks` submodule is saved permanently.
 
-🧩 On future clones (for you or students)
+🧩 On Future Clones (for the administrator or developers)
 
-Anyone who later clones your main repository only needs to run:
+Anyone who later clones the main repository only needs to run:
 
 ```bash
 git submodule update --init --recursive
 cd git-hooks
 ./install-hooks.sh
 ```
-No need to run `git submodule add` again — that’s only for creating the link the first time.
-
+No need to run `git submodule add` again — that command is only required the first time when the administrator sets up the submodule.
 
 🧪 Test Your Setup
 
@@ -78,4 +77,3 @@ git-hooks/
 	•	If you reclone or reset your repository, re-run install-hooks.sh.
 	•	You can extend this repo with more hooks (e.g., lint checks, test runners, etc.) as your workflow grows.
 
-⸻
